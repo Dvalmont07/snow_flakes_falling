@@ -8,7 +8,7 @@ function snowFlakesConfig() {
     return {
         x: Math.random() * canvas.width,
         y: 0,
-        radius: 8,
+        radius: 2,
         color: '#ffffff',
         speed: .1 + Math.random() * 1,
         swing: Math.random() * Math.PI * 1,
@@ -31,7 +31,7 @@ function updateSnowFlakes() {
     adjustProbabilityToControlFlakesDensity();
    
     function adjustProbabilityToControlFlakesDensity() {
-         const FLAKES_DENSITY = 0.01;
+         const FLAKES_DENSITY = 0.05;
         if (Math.random() < FLAKES_DENSITY  ) {
             snowflakes.push(snowFlakesConfig());
         }
@@ -53,7 +53,7 @@ function drawSnowflakes() {
         let flake = snowflakes[i];
         ctx.fillStyle = flake.color;
         ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.arc(flake.x, flake.y, flake.radius, 0,  Math.PI * 20);
         ctx.fill();
 
     }

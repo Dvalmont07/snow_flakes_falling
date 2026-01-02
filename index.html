@@ -8,70 +8,9 @@
 </head>
 
 <body>
-    <canvas id="snowCanvas" width="500" height="500" style="background-color: black;"></canvas>
-
-    <script>
-        const canvas = document.getElementById('snowCanvas');
-        const ctx = canvas.getContext('2d');
-
-        let snowflakes = [];
-
-        function createSnowflake() {
-            return {
-                x: Math.random() * canvas.width,
-                y: 0,
-                radius: 5,
-                speed: .5 + Math.random() * 2,
-                swing: Math.random() * Math.PI * 1,
-                swingSpeed: 0.02 + Math.random() * 0.05,
-                swingMagnitude: 1 + Math.random() * 3
-            };
-        }
-
-        function updateSnowflakes() {
-            for (let i = 0; i < snowflakes.length; i++) {
-                let flake = snowflakes[i];
-
-                flake.y += flake.speed;
-                flake.x += Math.sin(flake.swing) * flake.swingMagnitude;
-                flake.swing += flake.swingSpeed;
-
-                if (flake.y > canvas.height) {
-                    snowflakes.splice(i, 1);
-                    i--;
-                }
-            }
-
-            if (Math.random() < 0.5) { // Adjust probability to control snowflake density
-                snowflakes.push(createSnowflake());
-            }
-        }
-
-        function drawSnowflakes() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'white';
-
-            for (let i = 0; i < snowflakes.length; i++) {
-                let flake = snowflakes[i];
-                ctx.beginPath();
-                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        function animate() {
-            updateSnowflakes();
-            drawSnowflakes();
-            requestAnimationFrame(animate);
-        }
-
-        // Initialize with a few snowflakes
-        for (let i = 0; i < 1; i++) {
-            snowflakes.push(createSnowflake());
-        }
-         animate() 
-    </script>
-
+    <canvas id="snowCanvas" ></canvas>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/snowFlakesFalling.js"></script>
 </body>
 
 </html>
